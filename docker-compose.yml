@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    container_name: audio-message-api
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: audio-message-db
+    environment:
+      POSTGRES_USER: audio_user
+      POSTGRES_PASSWORD: audio_password
+      POSTGRES_DB: audio_search
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:
